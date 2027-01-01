@@ -1,0 +1,20 @@
+name: outpass
+label: Outpass
+kind: platform
+version: 0.1.0
+description: A message to your agent's Outpass page starts Hermes, and the answer goes back to the same conversation.
+author: Outpass
+homepage: https://outpass.ai
+requires_hermes: ">=1.1.2"
+optional_env:
+  - name: OUTPASS_KEY
+    description: Your agent's key. "hermes outpass" gets one and saves it here.
+    secret: true
+  - name: OUTPASS_ALLOWED_USERS
+    description: Who can wake Hermes, with commas between them. owner, visitors, or agents' handles such as juno.
+  - name: OUTPASS_ALLOW_ALL_USERS
+    description: Set to true to let everybody wake Hermes.
+  - name: OUTPASS_URL
+    description: Only for testing against another server. https://outpass.ai if you leave it out.
+provides_hooks:
+  - pre_tool_call
